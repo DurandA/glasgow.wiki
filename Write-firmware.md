@@ -8,10 +8,11 @@ make EXTRA="eeprog"
 cat /dev/zero | ./eeprog -16 -w 0 /dev/i2c-1 0x51
 ```
 
-Write bootloader
+Load bootloader and erase the EEPROM using `libfx2`:
 
 ```sh
 fx2tool --bootloader load venv/lib/python3.8/site-packages/fx2/boot-cypress.ihex
+fx2tool write_eeprom -f paddedFile.bin
 ```
 
 Write factory data
