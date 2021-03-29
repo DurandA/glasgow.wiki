@@ -7,3 +7,21 @@ git clone git://git.kernel.org/pub/scm/utils/i2c-tools/i2c-tools.git
 make EXTRA="eeprog"
 cat /dev/zero | ./eeprog -16 -w 0 /dev/i2c-1 0x51
 ```
+
+Write bootloader
+
+```sh
+fx2tool --bootloader load venv/lib/python3.8/site-packages/fx2/boot-cypress.ihex
+```
+
+Write factory data
+
+```sh
+glasgow factory --rev C1 --force
+```
+
+Write firmware
+
+```sh
+glasgow flash --firmware firmware/glasgow.ihex
+```
