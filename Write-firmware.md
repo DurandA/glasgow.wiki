@@ -26,3 +26,9 @@ Write firmware
 ```sh
 glasgow flash --firmware firmware/glasgow.ihex
 ```
+
+## Run firmware without writing it
+
+```sh
+fx2tool -d 20b7:9db1 load firmware/glasgow.ihex
+```
